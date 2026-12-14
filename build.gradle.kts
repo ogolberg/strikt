@@ -27,19 +27,15 @@ plugins {
 
 repositories {
   mavenCentral()
-  // needed for dokka plugin, feels like this belongs in published.gradle.kts but it doesn't work there
-  maven {
-    url = uri("https://maven.pkg.jetbrains.space/public/p/kotlinx-html/maven")
-  }
 }
 
 allprojects {
-  group = "io.strikt"
+  group = "gg.ole.strikt"
 }
 
 // Aggregate the API docs of all published modules into a single Dokka site
 // (`./gradlew :dokkaGenerate`, output in build/dokka/html). The docs workflow
-// deploys it to https://strikt.io/api/. strikt-bom is omitted: it has no
+// deploys it under /api/ on the documentation site. strikt-bom is omitted: it has no
 // sources.
 dependencies {
   dokka(project(":strikt-core"))
@@ -58,10 +54,6 @@ dokka {
 subprojects {
   repositories {
     mavenCentral()
-    // needed for dokka plugin, feels like this belongs in published.gradle.kts but it doesn't work there
-    maven {
-      url = uri("https://maven.pkg.jetbrains.space/public/p/kotlinx-html/maven")
-    }
   }
 
   afterEvaluate {
