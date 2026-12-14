@@ -22,12 +22,12 @@ hero:
 ---
 
 <script setup>
-import { useData } from 'vitepress'
+import { useData, withBase } from 'vitepress'
 const { theme } = useData()
 </script>
 
 <p style="text-align: center">
-  <a href="/changelog">Version {{ theme.striktVersion }}</a>
+  <a :href="withBase('/changelog')">Version {{ theme.striktVersion }}</a>
 </p>
 
 ::: info This is a fork
