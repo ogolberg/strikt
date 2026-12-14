@@ -20,12 +20,26 @@ function striktVersion(): string {
   return match[1]
 }
 
+// The path the site is served from. GitHub Pages serves a project site under
+// /<repository>/ unless a custom domain is configured, in which case it is
+// served from the root. The docs workflow sets DOCS_BASE from the repository's
+// Pages configuration; local builds default to the root.
+function siteBase(): string {
+  const base = process.env.DOCS_BASE || '/'
+  return `/${base.replace(/^\/+|\/+$/g, '')}/`.replace(/^\/\/$/, '/')
+}
+
+const base = siteBase()
+
 export default defineConfig({
+  base,
+
   title: 'Strikt',
   description:
     'A fork of Rob Fletcher\'s Strikt, an assertion library for Kotlin intended for use with a test runner such as JUnit, Minutest, Spek, or KotlinTest.',
 
-  head: [['link', { rel: 'icon', href: '/favicon.ico' }]],
+  // `head` entries are emitted verbatim, so the base must be added by hand.
+  head: [['link', { rel: 'icon', href: `${base}favicon.ico` }]],
 
   // API docs are generated separately by Dokka and deployed under /api/, so
   // links to them cannot be resolved by VitePress at build time.
