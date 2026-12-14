@@ -27,10 +27,6 @@ plugins {
 
 repositories {
   mavenCentral()
-  // needed for dokka plugin, feels like this belongs in published.gradle.kts but it doesn't work there
-  maven {
-    url = uri("https://maven.pkg.jetbrains.space/public/p/kotlinx-html/maven")
-  }
 }
 
 allprojects {
@@ -58,10 +54,6 @@ dokka {
 subprojects {
   repositories {
     mavenCentral()
-    // needed for dokka plugin, feels like this belongs in published.gradle.kts but it doesn't work there
-    maven {
-      url = uri("https://maven.pkg.jetbrains.space/public/p/kotlinx-html/maven")
-    }
   }
 
   afterEvaluate {
