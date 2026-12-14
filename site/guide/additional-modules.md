@@ -9,7 +9,7 @@ In addition to the core functionality provided by the [strikt-core](/api/) modul
 - **strikt-protobuf** — Extensions for testing code that uses Protobuf / gRPC.
 - **strikt-spring** — Extensions for testing code that uses the Spring Framework.
 
-Each module is published to Maven Central under the `io.strikt` group with the same version as `strikt-core`.
+Each module is published to Maven Central under the `gg.ole.strikt` group with the same version as `strikt-core`.
 For example:
 
 <script setup>
@@ -19,7 +19,7 @@ const { theme } = useData()
 
 ```kotlin-vue
 dependencies {
-  testImplementation("io.strikt:strikt-jvm:{{ theme.striktVersion }}")
+  testImplementation("gg.ole.strikt:strikt-jvm:{{ theme.striktVersion }}")
 }
 ```
 
@@ -29,9 +29,9 @@ Strikt also publishes a `strikt-bom` bill of materials that aligns the versions 
 
 ```kotlin-vue
 dependencies {
-  testImplementation(platform("io.strikt:strikt-bom:{{ theme.striktVersion }}"))
-  testImplementation("io.strikt:strikt-core")
-  testImplementation("io.strikt:strikt-jvm")
+  testImplementation(platform("gg.ole.strikt:strikt-bom:{{ theme.striktVersion }}"))
+  testImplementation("gg.ole.strikt:strikt-core")
+  testImplementation("gg.ole.strikt:strikt-jvm")
 }
 ```
 

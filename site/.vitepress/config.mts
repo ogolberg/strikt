@@ -23,7 +23,7 @@ function striktVersion(): string {
 export default defineConfig({
   title: 'Strikt',
   description:
-    'Strikt is an assertion library for Kotlin intended for use with a test runner such as JUnit, Minutest, Spek, or KotlinTest.',
+    'A fork of Rob Fletcher\'s Strikt, an assertion library for Kotlin intended for use with a test runner such as JUnit, Minutest, Spek, or KotlinTest.',
 
   head: [['link', { rel: 'icon', href: '/favicon.ico' }]],
 
@@ -81,16 +81,12 @@ export default defineConfig({
     },
 
     socialLinks: [
-      { icon: 'github', link: 'https://github.com/robfletcher/strikt' },
-      {
-        icon: 'slack',
-        link: 'https://kotlinlang.slack.com/messages/CAR7KJ96J'
-      },
-      { icon: 'twitter', link: 'https://twitter.com/stri_kt' }
+      { icon: 'github', link: 'https://github.com/ogolberg/strikt' }
     ],
 
     footer: {
-      message: 'Licensed under the Apache License, Version 2.0',
+      message:
+        'A fork of <a href="https://github.com/robfletcher/strikt">robfletcher/strikt</a>. Licensed under the Apache License, Version 2.0',
       copyright: 'Copyright © Rob Fletcher'
     }
   }

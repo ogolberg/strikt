@@ -18,7 +18,7 @@ hero:
       target: _self
     - theme: alt
       text: GitHub
-      link: https://github.com/robfletcher/strikt
+      link: https://github.com/ogolberg/strikt
 ---
 
 <script setup>
@@ -29,6 +29,11 @@ const { theme } = useData()
 <p style="text-align: center">
   <a href="/changelog">Version {{ theme.striktVersion }}</a>
 </p>
+
+::: info This is a fork
+This is the `gg.ole.strikt` fork of [Strikt](https://github.com/robfletcher/strikt), which was created by [Rob Fletcher](https://github.com/robfletcher).
+It is maintained independently and is not affiliated with the original project. See [About](/about).
+:::
 
 Strikt gives you…
 

@@ -1,5 +1,13 @@
 # About Strikt
 
+## This is a fork
+
+This is a fork of Strikt, maintained by [Oleg Golberg](https://github.com/ogolberg) and published to Maven Central under the `gg.ole.strikt` group.
+It is not affiliated with or endorsed by the original author.
+The original project lives at [robfletcher/strikt](https://github.com/robfletcher/strikt) ([strikt.io](https://strikt.io/)) and is published as `io.strikt`.
+
+## Authors
+
 Strikt was written by [Rob Fletcher](https://github.com/robfletcher) with contributions from:
 
 * [Stefan Anđelković](https://github.com/sandjelkovic)
@@ -40,11 +48,9 @@ Strikt is licensed under the [Apache License v2.0](https://www.apache.org/licens
 
 Suggestions and contributions are welcome.
 
-- **Issues**: You can discuss and raise issues on [GitHub](https://github.com/robfletcher/strikt/issues).
-- **Slack**: Join the [**#strikt**](https://kotlinlang.slack.com/messages/CAR7KJ96J) channel on the Kotlin Slack.
-- **Twitter**: Follow [**@stri_kt**](https://twitter.com/stri_kt) on Twitter for updates and release notifications.
+- **Issues**: You can discuss and raise issues with this fork on [GitHub](https://github.com/ogolberg/strikt/issues). Please do not report problems with `gg.ole.strikt` artifacts to the original project.
 
-When submitting a pull request, please add yourself to the contributors list on [this page](https://github.com/robfletcher/strikt/blob/main/site/about.md) so that you get proper credit in the project documentation.
+When submitting a pull request, please add yourself to the contributors list on [this page](https://github.com/ogolberg/strikt/blob/main/site/about.md) so that you get proper credit in the project documentation.
 
 ## Acknowledgments
 

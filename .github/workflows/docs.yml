@@ -1,6 +1,6 @@
 name: Docs
 
-# Builds and deploys the documentation site (https://strikt.io/):
+# Builds and deploys this fork's documentation site to GitHub Pages:
 # - the VitePress site in `site/`
 # - the aggregated Dokka API docs under /api/
 
