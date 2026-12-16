@@ -31,6 +31,6 @@ jobs:
         uses: gradle/actions/setup-gradle@v3
       - name: Build with Gradle
         run: ./gradlew build
-        env:
-          ORG_GRADLE_PROJECT_ossrhToken: ${{ secrets.OSSRH_TOKEN }}
-          ORG_GRADLE_PROJECT_ossrhTokenPassword: ${{ secrets.OSSRH_TOKEN_PASSWORD }}
+      - name: Verify publications
+        # Catches publishing breakage before a release: nothing is uploaded.
+        run: .github/scripts/verify-publications.sh 0.0.0-ci

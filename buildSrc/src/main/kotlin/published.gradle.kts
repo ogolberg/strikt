@@ -1,94 +1,75 @@
+// Convention plugin for modules that are published to Maven Central.
+//
+// Publishing goes through the Central Portal (https://central.sonatype.com/)
+// using the gradle-maven-publish-plugin, which works out what to publish from
+// the other plugins applied to the module (Kotlin/JVM, Kotlin Multiplatform or
+// java-platform), including sources jars and Dokka-based javadoc jars.
+//
+// Credentials and the signing key are read from Gradle properties, which the
+// release workflow supplies as ORG_GRADLE_PROJECT_* environment variables:
+//   mavenCentralUsername / mavenCentralPassword - a Central Portal user token
+//   signingInMemoryKey / signingInMemoryKeyPassword - the ASCII-armored GPG key
 plugins {
   id("org.jetbrains.dokka")
-  id("com.netflix.nebula.maven-publish")
-  id("com.netflix.nebula.source-jar")
-  signing
+  id("com.vanniktech.maven.publish")
 }
 
-publishing {
-  repositories {
-    maven {
-      name = "nexus"
-      url = uri("https://oss.sonatype.org/service/local/staging/deploy/maven2/")
-      credentials {
-        username = findProperty("ossrhToken") as String
-        password = findProperty("ossrhTokenPassword") as String
-      }
-    }
+mavenPublishing {
+  // Uploads a deployment to the Central Portal and waits for it to validate.
+  // The deployment is then published by hand from the portal, unless the
+  // `mavenCentralAutomaticPublishing` Gradle property is set to true.
+  publishToMavenCentral()
+
+  // Maven Central requires signatures, but builds that never upload anything
+  // (CI's publishToMavenLocal check, local development) have no key, so only
+  // sign when one is supplied. An unsigned upload fails Central's validation.
+  if (providers.gradleProperty("signingInMemoryKey").isPresent) {
+    signAllPublications()
   }
 
-  publications {
-    getByName<MavenPublication>("nebula") {
-      pom {
-        description.set("An assertion library for Kotlin (gg.ole.strikt fork of io.strikt)")
-        url.set("https://strikt.ole.gg/")
-        licenses {
-          license {
-            name.set("The Apache License, Version 2.0")
-            url.set("http://www.apache.org/licenses/LICENSE-2.0.txt")
-          }
-        }
-        developers {
-          // Maintainer of this fork.
-          developer {
-            id.set("ogolberg")
-            name.set("Oleg Golberg")
-            url.set("https://github.com/ogolberg")
-            roles.set(listOf("Fork maintainer"))
-          }
-          // Original author of Strikt (https://github.com/robfletcher/strikt).
-          developer {
-            id.set("robfletcher")
-            name.set("Rob Fletcher")
-            url.set("https://github.com/robfletcher")
-            roles.set(listOf("Original author"))
-          }
-        }
-        inceptionYear.set("2017")
-        scm {
-          connection.set("scm:git:git://github.com/ogolberg/strikt.git")
-          developerConnection.set("scm:git:ssh://github.com/ogolberg/strikt.git")
-          url.set("https://github.com/ogolberg/strikt/")
-        }
-        issueManagement {
-          system.set("GitHub Issues")
-          url.set("https://github.com/ogolberg/strikt/issues")
-        }
+  pom {
+    name.set(project.name)
+    description.set(provider { project.description })
+    url.set("https://strikt.ole.gg/")
+    licenses {
+      license {
+        name.set("The Apache License, Version 2.0")
+        url.set("http://www.apache.org/licenses/LICENSE-2.0.txt")
       }
     }
+    developers {
+      // Maintainer of this fork.
+      developer {
+        id.set("ogolberg")
+        name.set("Oleg Golberg")
+        url.set("https://github.com/ogolberg")
+        roles.set(listOf("Fork maintainer"))
+      }
+      // Original author of Strikt (https://github.com/robfletcher/strikt).
+      developer {
+        id.set("robfletcher")
+        name.set("Rob Fletcher")
+        url.set("https://github.com/robfletcher")
+        roles.set(listOf("Original author"))
+      }
+    }
+    inceptionYear.set("2017")
+    scm {
+      connection.set("scm:git:git://github.com/ogolberg/strikt.git")
+      developerConnection.set("scm:git:ssh://github.com/ogolberg/strikt.git")
+      url.set("https://github.com/ogolberg/strikt/")
+    }
+    issueManagement {
+      system.set("GitHub Issues")
+      url.set("https://github.com/ogolberg/strikt/issues")
+    }
   }
-}
-
-signing {
-  val signingKey = findProperty("signingKey") as String?
-  val signingPassword = findProperty("signingPassword") as String?
-  useInMemoryPgpKeys(signingKey, signingPassword)
-  sign(publishing.publications["nebula"])
 }
 
 plugins.withId("kotlin") {
-  tasks.withType<Javadoc> {
-    enabled = false
-  }
-
   dokka {
     dokkaSourceSets.configureEach {
       jdkVersion.set(11)
-    }
-  }
-
-  val dokkaJar = task<Jar>("dokkaJar") {
-    group = "build"
-    description = "Assembles Javadoc jar from Dokka API docs"
-    archiveClassifier.set("javadoc")
-    from(tasks.named("dokkaGeneratePublicationHtml"))
-  }
-
-  publishing {
-    publications {
-      getByName<MavenPublication>("nebula") {
-        artifact(dokkaJar)
-      }
     }
   }
 }
