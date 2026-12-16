@@ -5,7 +5,7 @@ plugins {
   kotlin("multiplatform")
   id("org.jmailen.kotlinter")
   // Include this module in the aggregated API docs (`dokkaHtmlMultiModule` at
-  // the root, published to strikt.io/api/). The other modules get dokka via
+  // the root, published under /api/ on the docs site). The other modules get dokka via
   // the `published` convention plugin, which this multiplatform module does
   // not apply.
   id("org.jetbrains.dokka")
