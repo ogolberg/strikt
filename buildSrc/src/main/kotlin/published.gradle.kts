@@ -21,7 +21,7 @@ publishing {
     getByName<MavenPublication>("nebula") {
       pom {
         description.set("An assertion library for Kotlin (gg.ole.strikt fork of io.strikt)")
-        url.set("https://ogolberg.github.io/strikt/")
+        url.set("https://strikt.ole.gg/")
         licenses {
           license {
             name.set("The Apache License, Version 2.0")

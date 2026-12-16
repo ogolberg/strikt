@@ -13,7 +13,7 @@
 | Author / maintainer | [Rob Fletcher](https://github.com/robfletcher) | [Oleg Golberg](https://github.com/ogolberg) |
 | Maven group | `io.strikt` | `gg.ole.strikt` |
 | Kotlin packages | `strikt.*` | `strikt.*` (unchanged) |
-| Documentation | [strikt.io](https://strikt.io/) | [ogolberg.github.io/strikt](https://ogolberg.github.io/strikt/) |
+| Documentation | [strikt.io](https://strikt.io/) | [strikt.ole.gg](https://strikt.ole.gg/) |
 | Issues | [robfletcher/strikt/issues](https://github.com/robfletcher/strikt/issues) | [ogolberg/strikt/issues](https://github.com/ogolberg/strikt/issues) |
 
 All credit for the design of Strikt goes to Rob and the [original contributors](https://github.com/robfletcher/strikt/graphs/contributors).
@@ -88,7 +88,7 @@ dependencies {
 
 ## Using Strikt
 
-Please see this fork's [documentation](https://ogolberg.github.io/strikt/) and [API docs](https://ogolberg.github.io/strikt/api/).
+Please see this fork's [documentation](https://strikt.ole.gg/) and [API docs](https://strikt.ole.gg/api/).
 The sources for the documentation site are in [`site/`](site).
 
 ## Credits
