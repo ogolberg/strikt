@@ -9,6 +9,7 @@ plugins {
   // the `published` convention plugin, which this multiplatform module does
   // not apply.
   id("org.jetbrains.dokka")
+  alias(libs.plugins.expediter)
 }
 
 description = "The core API for Strikt."
@@ -31,6 +32,32 @@ configure<org.jmailen.gradle.kotlinter.KotlinterExtension> {
 // avoids requiring a separate JDK 17 to be installed on the runner.
 tasks.withType<JavaCompile>().configureEach {
   options.release.set(17)
+}
+
+// Verify that the JVM artifact (and the parts of its runtime dependencies it
+// actually reaches) only uses APIs available on Android, so strikt can be used
+// in instrumented Android tests. Runs as part of `check` (or directly with
+// `./gradlew :strikt-core:expedite`) and fails the build on any new issue; the
+// report is written to build/expediter-android.json.
+expediter {
+  check("android") {
+    application {
+      sourceSet("jvmMain")
+      configuration("jvmRuntimeClasspath")
+    }
+    platform {
+      android {
+        sdk = 26
+      }
+    }
+    ignore {
+      // kotlinx-coroutines only uses ClassValueCtorCache (which extends
+      // java.lang.ClassValue, absent on Android) when android.os.Build is not
+      // on the classpath; on Android it falls back to WeakMapCtorCache.
+      callerStartsWith("kotlinx/coroutines/internal/ClassValueCtorCache")
+    }
+    failOnIssues = true
+  }
 }
 
 kotlin {
