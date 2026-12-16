@@ -20,6 +20,7 @@ test-logger = "4.0.0"
 ben-manes-versions = "0.54.0"
 nexus-staging = "0.30.0"
 nebula-publishing = "21.0.0"
+expediter = "0.2.0"
 
 [libraries]
 kotlin-bom = { module = "org.jetbrains.kotlin:kotlin-bom", version.ref = "kotlin" }
@@ -56,3 +57,4 @@ kotlinter = { id = "org.jmailen.kotlinter", version.ref = "kotlinter" }
 test-logger = { id = "com.adarshr.test-logger", version.ref = "test-logger" }
 ben-manes-versions = { id = "com.github.ben-manes.versions", version.ref = "ben-manes-versions" }
 nexus-staging = { id = "io.codearte.nexus-staging", version.ref = "nexus-staging" }
+expediter = { id = "com.toasttab.expediter", version.ref = "expediter" }
