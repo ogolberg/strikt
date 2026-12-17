@@ -11,16 +11,13 @@ import org.jmailen.gradle.kotlinter.KotlinterExtension
 import kotlin.text.RegexOption.IGNORE_CASE
 
 plugins {
-  alias(libs.plugins.kotlin.jvm) apply false
-  alias(libs.plugins.kotlin.multiplatform) apply false
-  alias(libs.plugins.kotlin.plugin.spring) apply false
   alias(libs.plugins.nexus.staging)
   alias(libs.plugins.kotlinter) apply false
   alias(libs.plugins.test.logger) apply false
   alias(libs.plugins.ben.manes.versions)
-  // dokka is brought onto the classpath by the `published` convention plugin
-  // (buildSrc), so it is applied here without a version to avoid a
-  // "plugin already on the classpath with an unknown version" clash.
+  // The Kotlin and dokka plugins are brought onto the classpath by buildSrc
+  // (see buildSrc/build.gradle.kts), so they are applied without a version to
+  // avoid a "plugin already on the classpath with an unknown version" clash.
   id("org.jetbrains.dokka")
   alias(libs.plugins.kover)
 }

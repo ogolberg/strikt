@@ -38,6 +38,13 @@ jobs:
         # The dummy ossrh properties satisfy the `published` convention plugin,
         # which resolves them eagerly at configuration time.
         run: ./gradlew :dokkaGenerate -PossrhToken=x -PossrhTokenPassword=x
+      - name: Check API docs
+        # Dokka succeeds with an empty "All modules" page when it cannot see the
+        # Kotlin plugin's source sets, so make sure every module was documented.
+        run: |
+          for module in strikt-core strikt-arrow strikt-jackson strikt-jvm strikt-mockk strikt-protobuf strikt-spring; do
+            test -f "build/dokka/html/$module/index.html" || { echo "No API docs generated for $module"; exit 1; }
+          done
       - name: Set up Node
         uses: actions/setup-node@v4
         with:
