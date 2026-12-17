@@ -1,8 +1,15 @@
 name: Release
 
+# Releases are driven by tags: pushing a tag of the form v<version> (for
+# example v0.36.0) uploads that version to Maven Central and creates the GitHub
+# release. CHANGELOG.md must already have an entry for the version.
 on:
-  release:
-    types: [published]
+  push:
+    tags:
+      - 'v[0-9]+.[0-9]+.[0-9]+*'
+
+permissions:
+  contents: write # to create the GitHub release
 
 jobs:
   release:
@@ -21,6 +28,9 @@ jobs:
       - name: Determine version
         # Release tags are the version prefixed with "v", e.g. v0.36.0.
         run: echo "VERSION=${GITHUB_REF_NAME#v}" >> "$GITHUB_ENV"
+      - name: Extract release notes
+        # Fails before anything is uploaded if the changelog has no entry.
+        run: .github/scripts/release-notes.sh "$VERSION" > "$RUNNER_TEMP/release-notes.md"
       - name: Verify publications
         run: .github/scripts/verify-publications.sh "$VERSION"
       - name: Upload to Maven Central
@@ -35,6 +45,16 @@ jobs:
           ORG_GRADLE_PROJECT_mavenCentralPassword: ${{ secrets.MAVEN_CENTRAL_PASSWORD }}
           ORG_GRADLE_PROJECT_signingInMemoryKey: ${{ secrets.SIGNING_KEY }}
           ORG_GRADLE_PROJECT_signingInMemoryKeyPassword: ${{ secrets.SIGNING_PASSWORD }}
+      - name: Create GitHub release
+        # Skipped if a release for this tag already exists.
+        run: |
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            echo "GitHub release $GITHUB_REF_NAME already exists"
+          else
+            gh release create "$GITHUB_REF_NAME" --verify-tag --title "$VERSION" --notes-file "$RUNNER_TEMP/release-notes.md"
+          fi
+        env:
+          GH_TOKEN: ${{ github.token }}
 
   # The docs site (VitePress + Dokka) is built and deployed to GitHub Pages by
-  # the docs workflow (docs.yml), which also runs on published releases.
+  # the docs workflow (docs.yml), which also runs on release tags.

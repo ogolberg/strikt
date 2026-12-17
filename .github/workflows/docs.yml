@@ -7,8 +7,9 @@ name: Docs
 on:
   push:
     branches: [main]
-  release:
-    types: [published]
+    # Release tags, see release.yml.
+    tags:
+      - 'v[0-9]+.[0-9]+.[0-9]+*'
   workflow_dispatch:
 
 permissions:
@@ -62,9 +63,9 @@ jobs:
           # The path the site is served from: /<repository> for a project site,
           # or empty when a custom domain is configured.
           DOCS_BASE: ${{ steps.pages.outputs.base_path }}
-          # On a release, the site version comes from the release tag (e.g.
-          # v1.2.3); otherwise it is derived from CHANGELOG.md.
-          STRIKT_VERSION: ${{ github.event.release.tag_name || '' }}
+          # For a release tag (e.g. v1.2.3) the site version comes from the
+          # tag; otherwise it is derived from CHANGELOG.md.
+          STRIKT_VERSION: ${{ github.ref_type == 'tag' && github.ref_name || '' }}
       - name: Add API docs to site
         run: cp -r build/dokka/html site/.vitepress/dist/api
       - name: Upload Pages artifact
