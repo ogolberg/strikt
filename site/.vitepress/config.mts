@@ -13,7 +13,9 @@ function striktVersion(): string {
     fileURLToPath(new URL('../../CHANGELOG.md', import.meta.url)),
     'utf-8'
   )
-  const match = changelog.match(/^## (\S+)/m)
+  // Version headings look like "### 0.36.0 - 2026-12-17"; the first one in the
+  // file is the most recent release.
+  const match = changelog.match(/^#{2,3} (\d+\.\d+\.\d+\S*)/m)
   if (!match) {
     throw new Error('Unable to determine the latest version from CHANGELOG.md')
   }
