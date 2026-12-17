@@ -35,9 +35,7 @@ jobs:
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v3
       - name: Generate API docs
-        # The dummy ossrh properties satisfy the `published` convention plugin,
-        # which resolves them eagerly at configuration time.
-        run: ./gradlew :dokkaGenerate -PossrhToken=x -PossrhTokenPassword=x
+        run: ./gradlew :dokkaGenerate
       - name: Check API docs
         # Dokka succeeds with an empty "All modules" page when it cannot see the
         # Kotlin plugin's source sets, so make sure every module was documented.

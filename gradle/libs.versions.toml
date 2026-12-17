@@ -18,8 +18,7 @@ kover = "0.9.9"
 kotlinter = "5.6.0"
 test-logger = "4.0.0"
 ben-manes-versions = "0.54.0"
-nexus-staging = "0.30.0"
-nebula-publishing = "21.0.0"
+maven-publish = "0.37.0"
 expediter = "0.2.0"
 
 [libraries]
@@ -47,7 +46,7 @@ spring-boot-dependencies = { module = "org.springframework.boot:spring-boot-depe
 kotlin-gradle-plugin = { module = "org.jetbrains.kotlin:kotlin-gradle-plugin", version.ref = "kotlin" }
 kotlin-allopen = { module = "org.jetbrains.kotlin:kotlin-allopen", version.ref = "kotlin" }
 dokka-gradle-plugin = { module = "org.jetbrains.dokka:dokka-gradle-plugin", version.ref = "dokka" }
-nebula-publishing-plugin = { module = "com.netflix.nebula:nebula-publishing-plugin", version.ref = "nebula-publishing" }
+maven-publish-plugin = { module = "com.vanniktech:gradle-maven-publish-plugin", version.ref = "maven-publish" }
 
 [plugins]
 dokka = { id = "org.jetbrains.dokka", version.ref = "dokka" }
@@ -55,5 +54,4 @@ kover = { id = "org.jetbrains.kotlinx.kover", version.ref = "kover" }
 kotlinter = { id = "org.jmailen.kotlinter", version.ref = "kotlinter" }
 test-logger = { id = "com.adarshr.test-logger", version.ref = "test-logger" }
 ben-manes-versions = { id = "com.github.ben-manes.versions", version.ref = "ben-manes-versions" }
-nexus-staging = { id = "io.codearte.nexus-staging", version.ref = "nexus-staging" }
 expediter = { id = "com.toasttab.expediter", version.ref = "expediter" }

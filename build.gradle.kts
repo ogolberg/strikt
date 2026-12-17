@@ -1,7 +1,6 @@
 import com.adarshr.gradle.testlogger.TestLoggerExtension
 import com.adarshr.gradle.testlogger.theme.ThemeType.MOCHA_PARALLEL
 import com.github.benmanes.gradle.versions.updates.DependencyUpdatesTask
-import io.codearte.gradle.nexus.NexusStagingExtension
 import org.gradle.api.JavaVersion.VERSION_17
 import org.jetbrains.kotlin.gradle.dsl.JvmDefaultMode
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17
@@ -11,7 +10,6 @@ import org.jmailen.gradle.kotlinter.KotlinterExtension
 import kotlin.text.RegexOption.IGNORE_CASE
 
 plugins {
-  alias(libs.plugins.nexus.staging)
   alias(libs.plugins.kotlinter) apply false
   alias(libs.plugins.test.logger) apply false
   alias(libs.plugins.ben.manes.versions)
@@ -104,10 +102,6 @@ subprojects {
     theme = MOCHA_PARALLEL
     showSimpleNames = true
   }
-}
-
-configure<NexusStagingExtension> {
-  stagingProfileId = "3fc70880a122f"
 }
 
 // Dependency updates configuration

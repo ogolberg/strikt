@@ -4,11 +4,9 @@ import org.jetbrains.kotlin.gradle.dsl.KotlinVersion.KOTLIN_2_2
 plugins {
   kotlin("multiplatform")
   id("org.jmailen.kotlinter")
-  // Include this module in the aggregated API docs (`dokkaHtmlMultiModule` at
-  // the root, published under /api/ on the docs site). The other modules get dokka via
-  // the `published` convention plugin, which this multiplatform module does
-  // not apply.
-  id("org.jetbrains.dokka")
+  // Also applies dokka, which includes this module in the aggregated API docs
+  // (`:dokkaGenerate` at the root, published under /api/ on the docs site).
+  id("published")
   alias(libs.plugins.expediter)
 }
 
