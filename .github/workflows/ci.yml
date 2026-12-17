@@ -1,6 +1,13 @@
 name: CI
 
-on: [push, pull_request]
+# Pull requests are built by the `pull_request` event, so `push` is limited to
+# main. Building both for every push to a PR branch started two identical runs
+# at once, which doubled the dependency downloads and regularly got the build
+# rate-limited (HTTP 429) by Maven Central.
+on:
+  push:
+    branches: [main]
+  pull_request:
 
 jobs:
   build:
