@@ -2,7 +2,7 @@
 
 In addition to the core functionality provided by the [strikt-core](/api/) module, Strikt has the following optional modules:
 
-- **strikt-android** — Extensions for assertions and traversals on types from the Android SDK.
+- **strikt-android** <Badge type="tip" text="New in 0.37.0" /> — Extensions for assertions and traversals on types from the Android SDK.
 - **strikt-arrow** — Extensions for assertions and traversals on types from the Arrow functional programming library.
 - **strikt-jackson** — Extensions for assertions and traversals on Jackson's `JsonNode` and sub-types.
 - **strikt-jvm** — Extensions for assertions and traversals on types from the Java standard library.

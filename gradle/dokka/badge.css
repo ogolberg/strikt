@@ -1,0 +1,37 @@
+/* A badge for module descriptions in the API docs, e.g.
+   <span class="strikt-badge">New in 1.2.3</span> in a module's Module.md.
+   It mirrors the "tip" badge on the documentation site. */
+.strikt-badge {
+  display: inline-block;
+  margin-right: 4px;
+  padding: 0 10px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 22px;
+  white-space: nowrap;
+  vertical-align: middle;
+  color: #3451b2;
+  background-color: rgba(100, 108, 255, 0.14);
+}
+
+.theme-dark .strikt-badge {
+  color: #a8b1ff;
+  background-color: rgba(100, 108, 255, 0.16);
+}
+
+/* On the "All modules" page a module's summary (the first paragraph of its
+   Module.md) is shown on a line of its own under the module's name. When the
+   summary is a badge, put it next to the name instead. */
+.table-row_multimodule .main-subrow:has(.strikt-badge) {
+  flex-wrap: nowrap;
+  align-items: center;
+}
+
+.table-row_multimodule .main-subrow:has(.strikt-badge) > .w-100 {
+  width: auto;
+}
+
+.table-row_multimodule .brief-comment .paragraph:has(.strikt-badge) {
+  margin: 0;
+}

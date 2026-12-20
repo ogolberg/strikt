@@ -45,6 +45,10 @@ dependencies {
 
 dokka {
   moduleName.set("Strikt")
+  // Styles the badges in module descriptions (see strikt-android/Module.md).
+  pluginsConfiguration.html {
+    customStyleSheets.from("gradle/dokka/badge.css")
+  }
 }
 
 subprojects {
