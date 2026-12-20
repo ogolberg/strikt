@@ -52,6 +52,7 @@ See the button below or [releases/latest](https://github.com/ogolberg/strikt/rel
 
 Strikt has the following additional libraries:
 
+* `strikt-android` -- supports types from the Android SDK.
 * `strikt-arrow` -- supports data types from the [Arrow](https://arrow-kt.io/) functional programming library.
 * `strikt-jackson` -- supports the Jackson JSON library.
 * `strikt-jvm` -- supports types from the Java SDK.

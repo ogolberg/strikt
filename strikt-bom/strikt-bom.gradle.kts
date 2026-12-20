@@ -8,6 +8,7 @@ description =
 
 dependencies {
   constraints {
+    api(project(":strikt-android"))
     api(project(":strikt-arrow"))
     api(project(":strikt-core"))
     api(project(":strikt-jackson"))

@@ -7,6 +7,8 @@ plugins {
 repositories {
   mavenCentral()
   gradlePluginPortal()
+  // the Android Gradle plugin is only published here
+  google()
 }
 
 dependencies {
@@ -19,4 +21,7 @@ dependencies {
   // plugin fails to apply.
   implementation(libs.kotlin.gradle.plugin)
   implementation(libs.kotlin.allopen)
+  // The same goes for the Android Gradle plugin (strikt-android): Dokka and
+  // the publish plugin have to see its classes to find the Android variants.
+  implementation(libs.android.gradle.plugin)
 }

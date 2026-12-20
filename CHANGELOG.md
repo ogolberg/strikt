@@ -3,6 +3,10 @@
 Releases of this fork, published to Maven Central under the `gg.ole.strikt` group.
 The fork continues from the original project's `main` branch as of August 2024, which was a few commits past upstream's 0.35.1.
 
+### Unreleased
+
+- Adds the `strikt-android` module: assertions and traversals for types from the Android SDK (`Intent`, `Bundle`, `PersistableBundle`, `Parcelable`, `Notification`, `Location`, `MotionEvent`, `SparseBooleanArray`), covering the same ground as the Truth subjects in `androidx.test.ext:truth`. It is an Android library with a minimum SDK of 26.
+
 ### 0.36.0 - 2026-12-17
 
 The first release of the fork.

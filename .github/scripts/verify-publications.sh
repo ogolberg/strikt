@@ -20,6 +20,7 @@ expected=(
   strikt-core-js
   strikt-core-linuxx64
   strikt-core-macosarm64
+  strikt-android
   strikt-arrow
   strikt-jackson
   strikt-jvm
