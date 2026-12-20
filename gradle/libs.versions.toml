@@ -11,6 +11,8 @@ mockk = "1.13.12"
 protobuf = "4.27.3"
 opentest4j = "1.3.0"
 spring-boot = "3.3.2"
+junit4 = "4.13.2"
+robolectric = "4.18.1"
 
 # Gradle plugins
 dokka = "2.2.0"
@@ -19,6 +21,7 @@ kotlinter = "5.6.0"
 test-logger = "4.0.0"
 ben-manes-versions = "0.54.0"
 maven-publish = "0.37.0"
+android-gradle-plugin = "9.5.3"
 expediter = "0.2.0"
 
 [libraries]
@@ -41,9 +44,12 @@ jackson-bom = { module = "com.fasterxml.jackson:jackson-bom", version.ref = "jac
 protobuf-java = { module = "com.google.protobuf:protobuf-java", version.ref = "protobuf" }
 protobuf-protoc = { module = "com.google.protobuf:protoc", version.ref = "protobuf" }
 spring-boot-dependencies = { module = "org.springframework.boot:spring-boot-dependencies", version.ref = "spring-boot" }
+junit4 = { module = "junit:junit", version.ref = "junit4" }
+robolectric = { module = "org.robolectric:robolectric", version.ref = "robolectric" }
 
 # buildSrc plugin dependencies (applied via buildSrc/build.gradle.kts)
 kotlin-gradle-plugin = { module = "org.jetbrains.kotlin:kotlin-gradle-plugin", version.ref = "kotlin" }
+android-gradle-plugin = { module = "com.android.tools.build:gradle", version.ref = "android-gradle-plugin" }
 kotlin-allopen = { module = "org.jetbrains.kotlin:kotlin-allopen", version.ref = "kotlin" }
 dokka-gradle-plugin = { module = "org.jetbrains.dokka:dokka-gradle-plugin", version.ref = "dokka" }
 maven-publish-plugin = { module = "com.vanniktech:gradle-maven-publish-plugin", version.ref = "maven-publish" }

@@ -34,6 +34,7 @@ allprojects {
 // sources.
 dependencies {
   dokka(project(":strikt-core"))
+  dokka(project(":strikt-android"))
   dokka(project(":strikt-arrow"))
   dokka(project(":strikt-jackson"))
   dokka(project(":strikt-jvm"))
