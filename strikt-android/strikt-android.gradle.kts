@@ -103,3 +103,14 @@ expediter {
 tasks.named("check") {
   dependsOn("expedite")
 }
+
+dokka {
+  // The module description shown in the API docs. It carries a badge, which
+  // needs the stylesheet (the root build adds it to the "All modules" page).
+  dokkaSourceSets.configureEach {
+    includes.from("Module.md")
+  }
+  pluginsConfiguration.html {
+    customStyleSheets.from(rootProject.file("gradle/dokka/badge.css"))
+  }
+}
