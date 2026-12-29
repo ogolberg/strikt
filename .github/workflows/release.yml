@@ -1,8 +1,9 @@
 name: Release
 
 # Releases are driven by tags: pushing a tag that is the bare version (for
-# example 0.37.0, with no "v" prefix) uploads that version to Maven Central and creates the GitHub
-# release. CHANGELOG.md must already have an entry for the version.
+# example 0.37.0, with no "v" prefix) uploads that version to Maven Central
+# and creates the GitHub release. CHANGELOG.md must already have an entry for
+# the version.
 on:
   push:
     tags:
