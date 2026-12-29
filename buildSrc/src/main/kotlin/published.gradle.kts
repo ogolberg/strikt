@@ -15,9 +15,10 @@ plugins {
 }
 
 mavenPublishing {
-  // Uploads a deployment to the Central Portal and waits for it to validate.
-  // The deployment is then published by hand from the portal, unless the
-  // `mavenCentralAutomaticPublishing` Gradle property is set to true.
+  // `publishToMavenCentral` uploads a deployment to the Central Portal and
+  // waits for it to validate; the deployment is then published by hand from
+  // the portal. `publishAndReleaseToMavenCentral`, which the release workflow
+  // runs, also releases it once it validates.
   publishToMavenCentral()
 
   // Maven Central requires signatures, but builds that never upload anything
