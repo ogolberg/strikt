@@ -34,13 +34,12 @@ jobs:
         run: .github/scripts/release-notes.sh "$VERSION" > "$RUNNER_TEMP/release-notes.md"
       - name: Verify publications
         run: .github/scripts/verify-publications.sh "$VERSION"
-      - name: Upload to Maven Central
-        # Uploads a signed deployment to the Central Portal and waits for it to
-        # pass validation. It is NOT released automatically: publish it (or
-        # drop it) at https://central.sonatype.com/publishing/deployments.
-        # To release automatically instead, add
-        # -PmavenCentralAutomaticPublishing=true.
-        run: ./gradlew -Pversion="$VERSION" publishToMavenCentral
+      - name: Publish to Maven Central
+        # Uploads a signed deployment to the Central Portal, which releases it
+        # to Maven Central as soon as it passes validation. A release cannot
+        # be undone. Deployments are listed at
+        # https://central.sonatype.com/publishing/deployments.
+        run: ./gradlew -Pversion="$VERSION" publishAndReleaseToMavenCentral
         env:
           ORG_GRADLE_PROJECT_mavenCentralUsername: ${{ secrets.MAVEN_CENTRAL_USERNAME }}
           ORG_GRADLE_PROJECT_mavenCentralPassword: ${{ secrets.MAVEN_CENTRAL_PASSWORD }}
