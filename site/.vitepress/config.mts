@@ -3,11 +3,11 @@ import { fileURLToPath } from 'node:url'
 import { defineConfig } from 'vitepress'
 
 // The site version is the most recent release in the changelog (or the
-// STRIKT_VERSION environment variable, which CI sets from the release tag —
-// hence the stripping of the tag's leading "v").
+// STRIKT_VERSION environment variable, which CI sets from the release tag).
+// Release tags are the bare version, e.g. 0.37.0.
 function striktVersion(): string {
   if (process.env.STRIKT_VERSION) {
-    return process.env.STRIKT_VERSION.replace(/^v/, '')
+    return process.env.STRIKT_VERSION
   }
   const changelog = readFileSync(
     fileURLToPath(new URL('../../CHANGELOG.md', import.meta.url)),

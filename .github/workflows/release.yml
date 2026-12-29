@@ -1,12 +1,12 @@
 name: Release
 
-# Releases are driven by tags: pushing a tag of the form v<version> (for
-# example v0.36.0) uploads that version to Maven Central and creates the GitHub
+# Releases are driven by tags: pushing a tag that is the bare version (for
+# example 0.37.0, with no "v" prefix) uploads that version to Maven Central and creates the GitHub
 # release. CHANGELOG.md must already have an entry for the version.
 on:
   push:
     tags:
-      - 'v[0-9]+.[0-9]+.[0-9]+*'
+      - '[0-9]+.[0-9]+.[0-9]+*'
 
 permissions:
   contents: write # to create the GitHub release
@@ -26,8 +26,8 @@ jobs:
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v3
       - name: Determine version
-        # Release tags are the version prefixed with "v", e.g. v0.36.0.
-        run: echo "VERSION=${GITHUB_REF_NAME#v}" >> "$GITHUB_ENV"
+        # Release tags are the bare version, e.g. 0.37.0.
+        run: echo "VERSION=$GITHUB_REF_NAME" >> "$GITHUB_ENV"
       - name: Extract release notes
         # Fails before anything is uploaded if the changelog has no entry.
         run: .github/scripts/release-notes.sh "$VERSION" > "$RUNNER_TEMP/release-notes.md"
